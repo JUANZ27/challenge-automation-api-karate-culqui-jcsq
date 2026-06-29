@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"features\/auth[1:10]","start":1782702273129,"end":1782702275129,"title":"features\/auth[1:10] 22:04:33.129-22:04:35.129 CreateToken con credenciales validas"},{"id":2,"group":1,"content":"features\/auth[2:25]","start":1782702275139,"end":1782702275896,"title":"features\/auth[2:25] 22:04:35.139-22:04:35.896 CreateToken con credenciales invalidas"},{"id":3,"group":1,"content":"features\/booking[1:26]","start":1782702276735,"end":1782702278666,"title":"features\/booking[1:26] 22:04:36.735-22:04:38.666 GetBooking - obtener una reserva existente por ID"},{"id":4,"group":1,"content":"features\/booking[2:39]","start":1782702278673,"end":1782702280554,"title":"features\/booking[2:39] 22:04:38.673-22:04:40.554 GetBooking - consultar una reserva inexistente"},{"id":5,"group":1,"content":"features\/booking[3:46]","start":1782702280561,"end":1782702282474,"title":"features\/booking[3:46] 22:04:40.561-22:04:42.474 UpdateBooking - actualizar una reserva existente con token valido"},{"id":6,"group":1,"content":"features\/booking[4:61]","start":1782702282481,"end":1782702284492,"title":"features\/booking[4:61] 22:04:42.481-22:04:44.492 UpdateBooking - actualizar una reserva sin token de autenticacion"},{"id":7,"group":1,"content":"features\/booking[5:69]","start":1782702284527,"end":1782702286397,"title":"features\/booking[5:69] 22:04:44.527-22:04:46.397 UpdateBooking - actualizar una reserva inexistente con token valido"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
